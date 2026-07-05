@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff7ea;
+  --color-paper: #fbf1e2;
+  --color-paper-deep: #efe2cf;
+  --color-forest: #07190d;
+  --color-forest-2: #0d2413;
+  --color-forest-soft: #182d1b;
+  --color-saffron: #f7a90b;
+  --color-saffron-2: #ffbd23;
+  --color-chilli: #dd321c;
+  --color-leaf: #5aa433;
+  --color-ink: #06140a;
+  --color-muted: #5e584d;
+
+  --font-display: "Inter", "Arial", system-ui, sans-serif;
+  --font-body: "Inter", "Arial", system-ui, sans-serif;
+  --font-script: "Kalam", "Comic Sans MS", cursive;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTcviYwY.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kalam";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/kalam/v17/YA9Qr0Wd4kDdMtDqHTLMkiQ.woff2") format("woff2");
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #07190d;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.055em;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  .dot-paper {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(rgba(6, 20, 10, 0.12) 0.65px, transparent 0.65px);
+    background-size: 4px 4px;
+  }
+
+  .dark-gradient {
+    background:
+      radial-gradient(circle at 88% 15%, rgba(247, 169, 11, 0.13), transparent 26rem),
+      radial-gradient(circle at 8% 88%, rgba(90, 164, 51, 0.14), transparent 24rem),
+      linear-gradient(180deg, #07190d 0%, #08180d 100%);
+  }
+
+  .script {
+    font-family: var(--font-script);
+    letter-spacing: 0.02em;
+  }
+
+  .soft-shadow {
+    box-shadow: 0 24px 60px rgba(6, 20, 10, 0.12);
+  }
+
+  .gold-shadow {
+    box-shadow: 0 16px 35px rgba(247, 169, 11, 0.26);
+  }
+
+  .reveal-up {
+    animation: reveal-up 0.8s ease both;
+  }
+
+  .float-slow {
+    animation: float-slow 4.5s ease-in-out infinite;
+  }
+
+  .pulse-soft {
+    animation: pulse-soft 2.6s ease-in-out infinite;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(247, 169, 11, 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(247, 169, 11, 0);
+    }
+  }
+}
