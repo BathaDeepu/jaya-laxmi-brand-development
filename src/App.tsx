@@ -55,7 +55,7 @@ const navLinks = [
   ["#ingredients", "Ingredients"],
   ["#specials", "Specials"],
   ["#menu", "Menu"],
-  ["#videos", "Videos"],
+  ["#videos", "Featured Dishes"],
   ["#reviews", "Reviews"],
   ["#contact", "Contact"],
 ] as const;
@@ -228,67 +228,81 @@ const menuSections: MenuSection[] = [
 
 const specialCards = [
   {
-    tag: "Signature",
-    title: "Moghalai Biryani",
-    desc: "Royal Mughal-style dum biryani with fragrant basmati & tender meat.",
-    price: "from ₹340",
-    img: image.biryani,
-  },
-  {
-    tag: "Andhra Special",
-    title: "Ulavacharu Biryani",
-    desc: "Horse gram broth biryani - earthy, bold & uniquely coastal.",
-    price: "from ₹220",
-    img: image.ulavacharu,
+    tag: "Signature Veg",
+    title: "Grilled Paneer Steak",
+    desc: "Char-grilled paneer served with herbed rice, sautéed vegetables and a creamy house sauce.",
+    price: "₹320",
+    img: img("grilled-paneer-steak.png"),
   },
   {
     tag: "Coastal Favourite",
-    title: "Konaseema Pulao",
-    desc: "Aromatic green pulao from the Godavari delta with clean spice.",
-    price: "from ₹280",
-    img: image.pulao,
+    title: "Crispy Fish & Rice",
+    desc: "Golden fried fish fillet paired with seasoned rice and a fresh garden salad.",
+    price: "₹380",
+    img: img("crispy-fish-rice.png"),
   },
   {
-    tag: "Limited Edition",
-    title: "Potlam Biryani",
-    desc: "Tied & steamed in banana leaf - smoky, juicy, unforgettable.",
-    price: "from ₹380",
-    img: image.potlam,
+    tag: "Chef's Special",
+    title: "Char-Grilled Chicken",
+    desc: "Juicy spice-marinated chicken, flame grilled and served with crisp salad.",
+    price: "₹420",
+    img: img("char-grilled-chicken.png"),
+  },
+  {
+    tag: "Best Seller",
+    title: "Paneer Tikka Platter",
+    desc: "Smoky tandoor paneer with onions, tomato garnish and bold house spices.",
+    price: "₹290",
+    img: img("paneer-tikka-platter.png"),
+  },
+  {
+    tag: "New Arrival",
+    title: "Crispy Egg Bites",
+    desc: "Crunchy spiced egg bites with a creamy centre, served over fresh greens.",
+    price: "₹260",
+    img: img("scotch-eggs.png"),
+  },
+  {
+    tag: "Tandoor Special",
+    title: "Paneer Tikka Sticks",
+    desc: "Herb-finished paneer sticks, charred in the tandoor for a smoky bite.",
+    price: "₹340",
+    img: img("paneer-tikka-sticks.png"),
   },
   {
     tag: "Crowd Favourite",
-    title: "Butter Chicken",
-    desc: "Silky tomato gravy, tandoor-charred chicken, pure comfort.",
-    price: "₹290",
-    img: image.butter,
+    title: "Crispy Chicken Starter",
+    desc: "Crispy chicken pieces tossed with signature spices and served on fresh lettuce.",
+    price: "₹350",
+    img: img("crispy-chicken-starter.png"),
   },
   {
-    tag: "Char-Grilled",
-    title: "Tandoori Chicken",
-    desc: "Yogurt-marinated, clay-oven roasted, smoky perfection.",
-    price: "from ₹320",
-    img: image.tandoori,
+    tag: "Refreshing",
+    title: "Fresh Mojitos",
+    desc: "Mint, lemon and fruit coolers served ice cold in three vibrant flavours.",
+    price: "₹120",
+    img: img("fresh-mojitos.png"),
   },
   {
-    tag: "Fiery",
-    title: "Andhra Chicken",
-    desc: "Spice-bomb from the heart of Andhra - not for the faint hearted.",
-    price: "₹320",
-    img: image.andhra,
+    tag: "Herb Grilled",
+    title: "Green Chicken Kebab",
+    desc: "Herb-marinated chicken kebabs grilled with fresh coriander, lime and gentle spice.",
+    price: "₹360",
+    img: img("green-chicken-kebab.png"),
   },
   {
-    tag: "Smoky",
-    title: "Stuffed Kandhari Kebab",
-    desc: "Hand-pounded, kandhari-spiced, char-grilled to smoky perfection.",
-    price: "₹420",
-    img: image.sKebab,
+    tag: "Loaded Plate",
+    title: "Healthy Breakfast Combo",
+    desc: "A generous platter with grilled proteins, vegetables, rice, breads and house dips.",
+    price: "₹450",
+    img: img("breakfast-combo.png"),
   },
   {
-    tag: "Fusion Drop",
-    title: "Singapore Chilli Prawn",
-    desc: "Wok-tossed prawns over Mexican rice. Fusion done right.",
-    price: "₹430",
-    img: image.sManchurian,
+    tag: "House Favourite",
+    title: "Green Kebab Platter",
+    desc: "Soft herb-spiced kebabs with onions, lime, cucumber and a colourful salad garnish.",
+    price: "₹330",
+    img: img("green-kebab-platter.png"),
   },
 ];
 
@@ -364,14 +378,124 @@ const ingredientPoints = [
   },
 ] as const;
 
-const videoIdeas = [
-  ["Kitchen Hygiene BTS", "Gloves, sanitised prep tables, fresh batch checks and clean packing lines."],
-  ["Ingredient Sourcing Stories", "Morning market runs, spice grinding, basmati selection and coastal catch drops."],
-  ["Chef Fusion Experiments", "Dragon Chicken + Palnadu Pulao, Paneer Kurkure + Konaseema Pulao and new trials."],
-  ["Healthy But Tasty Campaign", "Less oil, real spices, no mystery powders - served with bold food photography."],
-  ["Relatable Meme Posts", "Hostel food rescue, office lunch wins and 'diet starts tomorrow' biryani moments."],
-  ["Student & Worker Meals", "Budget-friendly, filling portions for class breaks, shifts, study nights and team lunches."],
-];
+function Videos() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const currentItem = specialCards[currentIndex];
+
+  const previousItem = () => {
+    setCurrentIndex((index) =>
+      index === 0 ? specialCards.length - 1 : index - 1
+    );
+  };
+
+  const nextItem = () => {
+    setCurrentIndex((index) =>
+      index === specialCards.length - 1 ? 0 : index + 1
+    );
+  };
+
+  return (
+    <section id="videos" className="dot-paper scroll-mt-20 py-24 lg:py-32">
+      <div className="mx-auto max-w-[1230px] px-5 lg:px-0">
+        <div className="text-center">
+          <p className="script text-2xl text-chilli">
+            customer favourites
+          </p>
+
+          <h2 className="mt-2 text-[clamp(2.7rem,5vw,4.35rem)] font-black leading-tight text-ink">
+            Swipe through our signature dishes.
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-8 text-ink/80">
+            Discover our most-loved dishes, prepared with fresh ingredients,
+            authentic spices and bold Andhra flavours.
+          </p>
+        </div>
+
+        <div className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] bg-white soft-shadow">
+          <div className="grid md:grid-cols-2">
+            <div className="relative min-h-[350px] overflow-hidden md:min-h-[470px]">
+              <img
+                src={currentItem.img}
+                alt={currentItem.title}
+                className="absolute inset-0 h-full w-full object-cover transition duration-700"
+                onError={(event) => {
+                  event.currentTarget.src = image.biryani;
+                }}
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" />
+
+              <span className="absolute left-5 top-5 rounded-full bg-saffron px-4 py-2 text-xs font-black uppercase tracking-[0.15em] text-forest">
+                {currentItem.tag}
+              </span>
+            </div>
+
+            <div className="flex flex-col justify-center p-8 md:p-12">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-chilli">
+                Featured dish {currentIndex + 1} of {specialCards.length}
+              </p>
+
+              <h3 className="mt-3 text-4xl font-black leading-tight text-ink">
+                {currentItem.title}
+              </h3>
+
+              <p className="mt-5 text-base font-medium leading-7 text-ink/75">
+                {currentItem.desc}
+              </p>
+
+              <div className="mt-6 text-3xl font-black text-forest">
+                {currentItem.price}
+              </div>
+
+              <a
+                href="#menu"
+                className="mt-7 inline-flex w-fit items-center justify-center rounded-full bg-forest px-6 py-3 text-sm font-black text-cream transition hover:-translate-y-1 hover:bg-chilli"
+              >
+                View Full Menu
+              </a>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={previousItem}
+            aria-label="Previous dish"
+            className="absolute left-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-2xl font-black text-forest shadow-lg transition hover:scale-110"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            onClick={nextItem}
+            aria-label="Next dish"
+            className="absolute right-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-2xl font-black text-forest shadow-lg transition hover:scale-110"
+          >
+            ›
+          </button>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {specialCards.map((item, index) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => setCurrentIndex(index)}
+              aria-label={`Show ${item.title}`}
+              className={`h-3 rounded-full transition-all ${
+                currentIndex === index
+                  ? "w-9 bg-chilli"
+                  : "w-3 bg-ink/20 hover:bg-ink/40"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 type Review = {
   initials: string;
@@ -989,51 +1113,6 @@ function MenuShowcase() {
               </div>
             )}
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Videos() {
-  return (
-    <section id="videos" className="dot-paper scroll-mt-20 py-24 lg:py-32">
-      <div className="mx-auto max-w-[1230px] px-5 lg:px-0">
-        <div className="grid items-end gap-8 lg:grid-cols-[0.9fr_1fr]">
-          <div>
-            <p className="script text-2xl text-chilli">made for the feed</p>
-            <h2 className="mt-2 text-[clamp(2.7rem,5vw,4.35rem)] font-black leading-tight text-ink">
-              Short videos, real kitchen energy.
-            </h2>
-          </div>
-          <p className="text-lg font-medium leading-8 text-ink/80">
-            The brand shouldn't stop at a menu. These content lanes turn Jaya Laxmi Healthy Foods into a shareable lifestyle brand - hygienic, funny, premium and local.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {videoIdeas.map(([title, desc], index) => (
-            <div key={title} className="group overflow-hidden rounded-3xl bg-white soft-shadow">
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={[image.kitchen1, image.spices, image.noodles, image.sBiryani2, image.tandoori, image.kitchen3][index]}
-                  alt={title}
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest/85 to-transparent" />
-                <div className="absolute inset-0 grid place-items-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-saffron text-forest transition group-hover:scale-110">
-                    <Icon name="play" className="h-7 w-7 fill-current stroke-0" />
-                  </span>
-                </div>
-              </div>
-              <div className="p-6">
-                <div className="text-xs font-black uppercase tracking-[0.18em] text-chilli">Reel idea 0{index + 1}</div>
-                <h3 className="mt-2 text-2xl font-black leading-tight text-ink">{title}</h3>
-                <p className="mt-3 text-sm font-medium leading-6 text-ink/75">{desc}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
